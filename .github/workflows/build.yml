@@ -16,12 +16,12 @@ jobs:
         uses: microsoft/setup-msbuild@v2
 
       - name: Build JayClient
-        run: msbuild JayClient.vcxproj /m /p:Configuration=Release /p:Platform=x64
+        run: msbuild src/JayClient.vcxproj /m /p:Configuration=Release /p:Platform=x64
         shell: pwsh
 
       - name: Upload JayClient EXE
         uses: actions/upload-artifact@v4
         with:
           name: JayClient-Windows-x64
-          path: x64/Release/JayClient.exe
+          path: src/x64/Release/JayClient.exe
           if-no-files-found: error
