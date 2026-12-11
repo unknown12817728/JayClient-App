@@ -1,0 +1,27 @@
+
+name: Build JayClient Overlay
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build JayClient
+        run: msbuild JayClient.vcxproj /m /p:Configuration=Release /p:Platform=x64
+        shell: pwsh
+
+      - name: Upload JayClient EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: JayClient-Windows-x64
+          path: x64/Release/JayClient.exe
+          if-no-files-found: error
